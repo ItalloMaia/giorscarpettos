@@ -1,0 +1,327 @@
+{% extends "base.html" %}
+{% block title %}Gior Scarpetto's Cosmetics — Luxury Professional Hair Care{% endblock %}
+{% block content %}
+
+<!-- ══ INTRO OVERLAY ══ -->
+<div class="intro" id="intro">
+  <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Gior Scarpetto's" class="intro-logo"/>
+  <div class="intro-rule"></div>
+  <p class="intro-tag">The Art of Perfect Hair</p>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="heroCinema">
+
+  <!-- FULL MODEL BACKGROUND — right side -->
+  <div class="hero-model-full">
+    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1400&q=90&fit=crop&crop=top,center"
+         alt="Luxury hair model" loading="eager"/>
+    <div class="hero-model-full-mask"></div>
+  </div>
+
+  <div class="hero-atm"></div>
+  <canvas id="particleCanvas"></canvas>
+  <div class="hero-vlines"><span></span><span></span><span></span></div>
+
+  <!-- 2-COLUMN LAYOUT: text left + product center-right -->
+  <div class="hero-body">
+
+    <!-- LEFT: Text -->
+    <div class="hero-left-col">
+      <div class="hero-eyebrow">GIOR SCARPETTO'S</div>
+      <h1 class="hero-title">
+        <span class="line"><span>The</span></span>
+        <span class="line"><span>Art of</span></span>
+        <span class="line"><span>Perfect</span></span>
+        <span class="line"><span>Hair</span></span>
+      </h1>
+      <p class="hero-sub">Italian science meets luxury elegance.<br>Formulas trusted by salons worldwide — now yours.</p>
+      <div class="hero-ctas">
+        <a href="/products" class="btn-gold">Discover Collection</a>
+        <a href="#about" class="btn-outline">Our Philosophy</a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item"><span class="trust-num">500+</span><span class="trust-lbl">Salons</span></div>
+        <span class="trust-div">✦</span>
+        <div class="trust-item"><span class="trust-num">5★</span><span class="trust-lbl">Rated</span></div>
+        <span class="trust-div">✦</span>
+        <div class="trust-item"><span class="trust-num">100%</span><span class="trust-lbl">Professional</span></div>
+      </div>
+    </div>
+
+    <!-- CENTER: Floating product over model -->
+    <div class="hero-center">
+      <div class="hero-ring">
+        <div class="hero-ring-glow"></div>
+        <div class="hero-orbit"></div>
+        <div class="hero-prod-wrap">
+          <img src="{{ url_for('static', filename='images/crown_black_nobg.png') }}"
+               alt="Crown Black" class="hero-prod-img" id="hProdImg"/>
+          <div class="hero-refl">
+            <img src="{{ url_for('static', filename='images/crown_black_nobg.png') }}"
+                 alt="" id="hProdRefl"/>
+          </div>
+        </div>
+      </div>
+      <div class="hero-dots">
+        {% for p in products %}
+        <button class="hero-dot {% if loop.first %}on{% endif %}"
+                onclick="switchProd({{ loop.index0 }}, true)"
+                title="{{ p.name }}"></button>
+        {% endfor %}
+      </div>
+      <div class="hero-nametag" id="hNameTag">
+        <div class="hero-nametag-line">CROWN</div>
+        <div class="hero-nametag-name">Crown Black</div>
+        <div class="hero-nametag-price">$49.90</div>
+      </div>
+    </div>
+
+  </div><!-- /hero-body -->
+
+  <!-- Scroll indicator -->
+  <div class="hero-scroll-bottom">
+    <div class="scroll-line"></div>
+    <span class="scroll-lbl">SCROLL</span>
+  </div>
+
+  <!-- Bottom info strip -->
+  <div class="hero-strip">
+    <span class="hero-strip-item">FREE US SHIPPING OVER $200</span>
+    <span class="hero-strip-sep">◆</span>
+    <span class="hero-strip-item">PROFESSIONAL ITALIAN FORMULAS</span>
+    <span class="hero-strip-sep">◆</span>
+    <span class="hero-strip-item">TRUSTED BY 500+ SALONS</span>
+    <span class="hero-strip-sep">◆</span>
+    <span class="hero-strip-item">30-DAY GUARANTEE</span>
+  </div>
+</section>
+
+<!-- ══ MARQUEE ══ -->
+<div class="marquee">
+  <div class="marquee-inner">
+    <span>Color Correcting Masques</span><span class="dot"> ✦ </span>
+    <span>Porosity Repair Technology</span><span class="dot"> ✦ </span>
+    <span>Thermal Defense Serums</span><span class="dot"> ✦ </span>
+    <span>Shea Butter &amp; Argan Oil</span><span class="dot"> ✦ </span>
+    <span>Italian Professional Formulas</span><span class="dot"> ✦ </span>
+    <span>Trusted by 500+ Salons</span><span class="dot"> ✦ </span>
+    <span>Color Correcting Masques</span><span class="dot"> ✦ </span>
+    <span>Porosity Repair Technology</span><span class="dot"> ✦ </span>
+    <span>Thermal Defense Serums</span><span class="dot"> ✦ </span>
+    <span>Shea Butter &amp; Argan Oil</span><span class="dot"> ✦ </span>
+    <span>Italian Professional Formulas</span><span class="dot"> ✦ </span>
+    <span>Trusted by 500+ Salons</span><span class="dot"> ✦ </span>
+  </div>
+</div>
+
+<!-- ══ HAIR RESULTS STRIP ══ -->
+<div class="hair-strip" id="results">
+  <div class="hair-strip-grid">
+    <div class="hair-strip-item">
+      <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80&fit=crop&crop=top" alt="Beautiful dark hair"/>
+      <div class="hair-strip-overlay">
+        <div class="hair-strip-label">CROWN BLACK</div>
+        <div class="hair-strip-title">Intense Dark Tone</div>
+      </div>
+    </div>
+    <div class="hair-strip-item">
+      <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=600&q=80&fit=crop&crop=top" alt="Blonde hair"/>
+      <div class="hair-strip-overlay">
+        <div class="hair-strip-label">CROWN BLUE</div>
+        <div class="hair-strip-title">Pure Blonde Tone</div>
+      </div>
+    </div>
+    <div class="hair-strip-item">
+      <img src="https://images.unsplash.com/photo-1522337094846-8a818192de1f?w=600&q=80&fit=crop&crop=top" alt="Healthy hair"/>
+      <div class="hair-strip-overlay">
+        <div class="hair-strip-label">HELIO SERIES</div>
+        <div class="hair-strip-title">Porosity Restored</div>
+      </div>
+    </div>
+    <div class="hair-strip-item">
+      <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=600&q=80&fit=crop&crop=top" alt="Shiny hair"/>
+      <div class="hair-strip-overlay">
+        <div class="hair-strip-label">BLACK PEARL</div>
+        <div class="hair-strip-title">Brilliant Finish</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PRODUCTS ══ -->
+<section class="products-section section" id="featured">
+  <div class="container">
+    <div class="sec-header reveal">
+      <span class="sec-eye">✦ OUR COLLECTIONS ✦</span>
+      <h2 class="sec-title">Crafted for <em>Excellence</em></h2>
+      <p class="sec-sub">Each formula is a masterpiece of science and luxury, designed for transformative results.</p>
+    </div>
+  </div>
+  <div class="products-grid">
+    {% for p in products %}
+    <div class="pcard reveal delay-{{ loop.index if loop.index <= 4 else 1 }}"
+         style="--grad:{{ p.bg_gradient }};">
+      <div class="pcard-inner">
+        {% if p.badge %}<span class="pcard-badge">{{ p.badge }}</span>{% endif %}
+        <div class="pcard-img-wrap">
+          <img src="{{ url_for('static', filename='images/' + p.image) }}"
+               alt="{{ p.name }}" class="pcard-img"/>
+        </div>
+        <div class="pcard-line">{{ p.line }}</div>
+        <h3 class="pcard-name">{{ p.name }}</h3>
+        <p class="pcard-sub">{{ p.subtitle }}</p>
+        <p class="pcard-price">${{ "%.2f"|format(p.price) }}</p>
+        <div class="pcard-actions">
+          <a href="/product/{{ p.id }}">Details</a>
+          <button onclick="addToCart({{ p.id }})">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ══ FEATURE — CROWN ══ -->
+<section class="feature section">
+  <div class="feature-glow"></div>
+  <div class="container">
+    <div class="feature-inner">
+      <div class="feature-imgs reveal">
+        <img src="{{ url_for('static', filename='images/crown_black_nobg.png') }}" alt="Crown Black" class="feature-img"/>
+        <img src="{{ url_for('static', filename='images/crown_blue_nobg.png') }}"  alt="Crown Blue"  class="feature-img"/>
+      </div>
+      <div class="reveal delay-1">
+        <span class="feature-label">✦ THE CROWN SERIES ✦</span>
+        <h2 class="feature-title">Reign Over <em>Color Perfection</em></h2>
+        <p class="feature-desc">The Crown Series redefines color correction. Formulated with Shea Butter and premium botanical oils, each mask delivers deep nourishment while achieving flawless tonal balance.</p>
+        <ul class="feature-list">
+          <li>Crown Black — Neutralizes warm tones in dark hair</li>
+          <li>Crown Blue — Eliminates brassiness in blonde &amp; silver</li>
+          <li>Shea Butter for intensive hydration</li>
+          <li>Professional results at home</li>
+        </ul>
+        <a href="/products" class="btn-gold">Shop Crown Series</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURE — HELIO (reversed) ══ -->
+<section class="feature section" style="background:var(--dark);" id="about">
+  <div class="feature-glow" style="background:radial-gradient(ellipse 55% 65% at 82% 50%, rgba(26,107,74,.1) 0%, transparent 60%),radial-gradient(ellipse 45% 55% at 18% 50%, rgba(26,107,74,.07) 0%, transparent 55%);"></div>
+  <div class="container">
+    <div class="feature-inner" style="direction:rtl;">
+      <div class="feature-imgs reveal">
+        <img src="{{ url_for('static', filename='images/helio_step01_nobg.png') }}"  alt="Helio Step 01"   class="feature-img"/>
+        <img src="{{ url_for('static', filename='images/helio_prepost_nobg.png') }}" alt="Helio Pre &amp; Post" class="feature-img"/>
+      </div>
+      <div class="reveal delay-1" style="direction:ltr;">
+        <span class="feature-label" style="color:#4fca90;">✦ THE HELIO SERIES ✦</span>
+        <h2 class="feature-title">Defense &amp; <em style="color:#4fca90;">Restoration</em></h2>
+        <p class="feature-desc">The Helio Series protects and repairs hair at its deepest level. From porosity correction to thermal defense, these precision serums are your hair's ultimate shield.</p>
+        <ul class="feature-list">
+          <li>Step 01 — Porosity repair &amp; treatment primer</li>
+          <li>Pre &amp; Post — Thermal &amp; sea/pool defense</li>
+          <li>60ml precision gold-pump dispenser</li>
+          <li>Professional grade, home-use friendly</li>
+        </ul>
+        <a href="/products" class="btn-gold" style="background:#4fca90;border-color:#4fca90;">Shop Helio Series</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HAIR RESULTS — MODEL PHOTOS ══ -->
+<section class="results" id="salons">
+  <div class="container">
+    <div class="sec-header reveal">
+      <span class="sec-eye">✦ REAL RESULTS ✦</span>
+      <h2 class="sec-title">Transformations that <em>Speak</em></h2>
+      <p class="sec-sub">See the difference Gior Scarpetto's makes — from salon floors to everyday life.</p>
+    </div>
+  </div>
+  <div class="results-grid">
+    <div class="result-card reveal">
+      <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80&fit=crop&crop=top" alt="Dark hair result"/>
+      <div class="result-card-info">
+        <div class="result-card-tag">CROWN BLACK ✦ COLOR CORRECTION</div>
+        <div class="result-card-name">Deep, Rich Dark Tones</div>
+      </div>
+    </div>
+    <div class="result-card reveal delay-1">
+      <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&q=80&fit=crop&crop=top" alt="Blonde result"/>
+      <div class="result-card-info">
+        <div class="result-card-tag">CROWN BLUE ✦ BRASS NEUTRALIZATION</div>
+        <div class="result-card-name">Luminous Blonde Perfection</div>
+      </div>
+    </div>
+    <div class="result-card reveal delay-2">
+      <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=600&q=80&fit=crop&crop=top" alt="Healthy shiny hair"/>
+      <div class="result-card-info">
+        <div class="result-card-tag">BLACK PEARL ✦ FINISHING ELIXIR</div>
+        <div class="result-card-name">Mirror Shine &amp; Softness</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section class="testimonials">
+  <div class="container">
+    <div class="sec-header reveal">
+      <span class="sec-eye">✦ CLIENT STORIES ✦</span>
+      <h2 class="sec-title">Real Results, <em>Real Joy</em></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">As a salon owner, I need products that work consistently for every client. Gior Scarpetto's professional line is exceptional. My clients ask what products I use every single visit.</p>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-name">Jessica Martinez</div>
+        <div class="testi-role">SALON OWNER ✦ MIAMI, FL</div>
+      </div>
+      <div class="testi-card reveal delay-1">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">The Crown Blue mask completely transformed my silver hair. After years of brassy yellow tones, I finally have the bright, pearl-white hair I always dreamed of. Absolutely worth it.</p>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-name">Olivia Carter</div>
+        <div class="testi-role">BEAUTY ENTHUSIAST ✦ NEW YORK, NY</div>
+      </div>
+      <div class="testi-card reveal delay-2">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Gior Scarpetto is the backbone of my mobile styling business. The Helio series protects my clients all summer long — sea, sun, pool — it handles everything flawlessly.</p>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-name">Rachel Brooks</div>
+        <div class="testi-role">FREELANCE STYLIST ✦ LOS ANGELES, CA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STATS ══ -->
+<section class="stats">
+  <div class="stats-grid" style="max-width:1400px;margin:0 auto;">
+    <div class="stat-item reveal"><div class="stat-num">500+</div><div class="stat-lbl">SALONS WORLDWIDE</div></div>
+    <div class="stat-item reveal delay-1"><div class="stat-num">100%</div><div class="stat-lbl">PROFESSIONAL GRADE</div></div>
+    <div class="stat-item reveal delay-2"><div class="stat-num">5</div><div class="stat-lbl">PRODUCT LINES</div></div>
+    <div class="stat-item reveal delay-3"><div class="stat-num">★5.0</div><div class="stat-lbl">AVERAGE RATING</div></div>
+  </div>
+</section>
+
+<!-- ══ NEWSLETTER ══ -->
+<section class="newsletter" id="contact">
+  <div class="container">
+    <div class="reveal">
+      <span class="sec-eye">✦ JOIN THE FAMILY ✦</span>
+      <h2 class="nl-title">Get <em>15% Off</em> Your First Order</h2>
+      <p class="nl-sub">Subscribe for exclusive offers, new launches, and professional hair care tips.</p>
+      <form class="nl-form">
+        <input type="email" class="nl-input" placeholder="YOUR EMAIL ADDRESS" required/>
+        <button type="submit" class="nl-btn">SUBSCRIBE</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

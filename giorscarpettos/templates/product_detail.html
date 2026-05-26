@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} — Gior Scarpetto's Cosmetics{% endblock %}
+{% block content %}
+
+<section style="padding:140px 0 100px; background:var(--black);">
+  <div class="container">
+    <div class="detail-grid">
+
+      <!-- Image -->
+      <div class="detail-img-col">
+        <div class="detail-img-glow"></div>
+        <img src="{{ url_for('static', filename='images/' + product.image) }}"
+             alt="{{ product.name }}" class="detail-prod-img"/>
+      </div>
+
+      <!-- Info -->
+      <div class="reveal">
+        <div class="detail-line-label">✦ {{ product.line }} SERIES ✦</div>
+        <h1 class="detail-title">{{ product.name }}</h1>
+        <p class="detail-subtitle">{{ product.subtitle }}</p>
+        <p class="detail-price">${{ "%.2f"|format(product.price) }}</p>
+        <p class="detail-desc">{{ product.description }}</p>
+
+        <div class="detail-box">
+          <div class="detail-box-label">KEY INGREDIENTS</div>
+          <div class="detail-box-value">{{ product.ingredients }}</div>
+        </div>
+
+        <div class="detail-benefits-wrap">
+          <div class="detail-box-label">BENEFITS</div>
+          <div class="detail-benefits">
+            {% for b in product.benefits %}
+            <div class="detail-benefit-item"><span>✦</span>{{ b }}</div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="detail-size">SIZE: {{ product.size }}</div>
+
+        <div class="detail-ctas">
+          <button class="btn-gold detail-add" onclick="addToCart({{ product.id }})">
+            ADD TO CART — ${{ "%.2f"|format(product.price) }}
+          </button>
+          <a href="/products" class="btn-outline detail-back">← BACK</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Related -->
+<section style="padding:80px 0; background:var(--dark);">
+  <div class="container">
+    <div class="sec-header reveal">
+      <span class="sec-eye">✦ YOU MAY ALSO LIKE ✦</span>
+      <h2 class="sec-title">Complete Your <em>Ritual</em></h2>
+    </div>
+    <div class="related-grid">
+      {% for p in products if p.id != product.id %}{% if loop.index <= 4 %}
+      <div class="pcard reveal delay-{{ loop.index }}" style="--grad:{{ p.bg_gradient }};">
+        <div class="pcard-inner">
+          {% if p.badge %}<span class="pcard-badge">{{ p.badge }}</span>{% endif %}
+          <div class="pcard-img-wrap">
+            <img src="{{ url_for('static', filename='images/' + p.image) }}" alt="{{ p.name }}" class="pcard-img"/>
+          </div>
+          <div class="pcard-line">{{ p.line }}</div>
+          <h3 class="pcard-name">{{ p.name }}</h3>
+          <p class="pcard-sub">{{ p.subtitle }}</p>
+          <p class="pcard-price">${{ "%.2f"|format(p.price) }}</p>
+          <div class="pcard-actions">
+            <a href="/product/{{ p.id }}">Details</a>
+            <button onclick="addToCart({{ p.id }})">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      {% endif %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+{% block scripts %}
+<style>
+/* Detail page layout */
+.detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+.detail-img-col { position:relative; display:flex; justify-content:center; }
+.detail-img-glow { position:absolute; inset:0; background:radial-gradient(ellipse at center,rgba(201,168,76,.08) 0%,transparent 70%); border-radius:50%; pointer-events:none; }
+.detail-prod-img { max-height:520px; width:auto; position:relative; z-index:1; filter:drop-shadow(0 40px 80px rgba(0,0,0,.9)); animation:floatProd 7s ease-in-out infinite; }
+@keyframes floatProd { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+.detail-line-label { font-family:var(--f-ui); font-size:9px; letter-spacing:.42em; color:var(--gold); margin-bottom:14px; font-weight:200; }
+.detail-title { font-family:var(--f-display); font-size:clamp(38px,4.5vw,66px); font-weight:400; line-height:1; margin-bottom:10px; }
+.detail-subtitle { font-size:17px; color:var(--cream-dim); font-style:italic; margin-bottom:26px; }
+.detail-price { font-family:var(--f-ui); font-size:28px; color:var(--gold); margin-bottom:32px; letter-spacing:.05em; }
+.detail-desc { font-size:16px; color:var(--cream-dim); line-height:1.85; margin-bottom:32px; font-weight:300; }
+.detail-box { padding:16px 20px; border:1px solid var(--gold-dim); margin-bottom:32px; background:rgba(201,168,76,.03); }
+.detail-box-label { font-family:var(--f-ui); font-size:8px; letter-spacing:.32em; color:var(--gold); margin-bottom:7px; font-weight:300; }
+.detail-box-value { font-family:var(--f-serif); font-size:16px; color:var(--cream-dim); font-style:italic; }
+.detail-benefits-wrap { margin-bottom:36px; }
+.detail-benefits { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+.detail-benefit-item { display:flex; align-items:center; gap:10px; font-family:var(--f-ui); font-size:10px; letter-spacing:.08em; color:var(--cream-dim); font-weight:200; }
+.detail-benefit-item span { color:var(--gold); font-size:7px; flex-shrink:0; }
+.detail-size { font-family:var(--f-ui); font-size:9px; letter-spacing:.15em; color:rgba(248,244,239,.3); margin-bottom:28px; }
+.detail-ctas { display:flex; gap:14px; }
+.detail-add { flex:2; padding:16px 24px; font-size:10px; }
+.detail-back { flex:1; padding:16px 18px; font-size:10px; text-align:center; }
+.related-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; }
+
+/* Responsive detail */
+@media(max-width:900px){
+  .detail-grid { grid-template-columns:1fr; gap:40px; }
+  .detail-prod-img { max-height:320px; }
+  .related-grid { grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:500px){
+  .detail-ctas { flex-direction:column; }
+  .detail-add, .detail-back { flex:none; width:100%; }
+  .detail-benefits { grid-template-columns:1fr; }
+  .detail-prod-img { max-height:260px; }
+  .related-grid { grid-template-columns:1fr 1fr; }
+}
+</style>
+{% endblock %}

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}Gior Scarpetto's Cosmetics{% endblock %}</title>
+  <meta name="description" content="Luxury professional Italian hair care. Trusted by salons worldwide."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Josefin+Sans:wght@100;200;300;400;600&family=Cinzel:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body>
+
+<!-- ── CURSOR ── -->
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<!-- ── ANNOUNCEMENT ── -->
+<div class="ann-bar">
+  <div class="ann-track">
+    <span>✦ FREE US SHIPPING OVER $200</span>
+    <span>✦ PROFESSIONAL ITALIAN FORMULAS</span>
+    <span>✦ TRUSTED BY 500+ SALONS WORLDWIDE</span>
+    <span>✦ 30-DAY SATISFACTION GUARANTEE</span>
+    <span>✦ FREE US SHIPPING OVER $200</span>
+    <span>✦ PROFESSIONAL ITALIAN FORMULAS</span>
+    <span>✦ TRUSTED BY 500+ SALONS WORLDWIDE</span>
+    <span>✦ 30-DAY SATISFACTION GUARANTEE</span>
+  </div>
+</div>
+
+<!-- ── NAVBAR ── -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a href="/products" class="nav-link">Collections</a>
+      <a href="/#about" class="nav-link">About</a>
+      <a href="/#salons" class="nav-link">Salons</a>
+    </div>
+    <a href="/" class="nav-logo">
+      <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Gior Scarpetto's"/>
+    </a>
+    <div class="nav-right">
+      <a href="/#results" class="nav-link">Results</a>
+      <a href="/#contact" class="nav-link">Contact</a>
+      <button class="nav-cart" id="cartBtn" onclick="toggleCart()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+      <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── MOBILE NAV DRAWER ── -->
+<div class="nav-mobile-drawer" id="mobileDrawer">
+  <a href="/products"  onclick="closeMobileMenu()">Collections</a>
+  <a href="/#about"    onclick="closeMobileMenu()">About</a>
+  <a href="/#salons"   onclick="closeMobileMenu()">Salons</a>
+  <a href="/#results"  onclick="closeMobileMenu()">Results</a>
+  <a href="/#contact"  onclick="closeMobileMenu()">Contact</a>
+  <a href="#" class="mob-cart-link" onclick="closeMobileMenu();toggleCart();">
+    ✦ YOUR CART (<span id="mobCartCount">0</span>)
+  </a>
+</div>
+
+<!-- ── CART DRAWER ── -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3>Your Selection</h3>
+    <button onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty">
+      <p>Your cart is empty</p>
+      <a href="/products" class="btn-gold" onclick="toggleCart()">Explore Collection</a>
+    </div>
+  </div>
+  <div class="cart-foot" id="cartFoot" style="display:none">
+    <div class="cart-total-row"><span>Total</span><span id="cartTotal">$0.00</span></div>
+    <button class="btn-gold btn-block">Proceed to Checkout</button>
+    <p class="cart-ship">✦ Free shipping on orders over $200</p>
+  </div>
+</aside>
+
+<main>{% block content %}{% endblock %}</main>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Gior Scarpetto's" class="footer-logo"/>
+      <p>Where science meets luxury.<br>Italian formulas for extraordinary hair.</p>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/giorscarpettos/" target="_blank">Instagram</a>
+        <a href="https://www.facebook.com/GiorScarpetto/" target="_blank">Facebook</a>
+      </div>
+    </div>
+    <div class="footer-cols">
+      <div>
+        <h4>Collections</h4>
+        <a href="/products">Crown Series</a>
+        <a href="/products">Helio Series</a>
+        <a href="/products">Black Pearl</a>
+        <a href="/products">All Products</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Become a Reseller</a>
+        <a href="#">Find a Salon</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="#">Shipping & Returns</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Contact Us</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Gior Scarpetto's Cosmetics, LLC. All rights reserved. Orlando, FL.</p>
+  </div>
+</footer>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast"></div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
